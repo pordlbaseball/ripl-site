@@ -49,7 +49,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
   <div class="wrap">
     <a class="brand" href="#top"><img src="icon.png" alt=""><b>RipL</b></a>
     <div class="links">
-      <a href="#mission">Mission</a><a href="#programs">Programs</a><a href="#sessions">AI training</a><a href="#give">Give</a><a href="#about">About</a>
+      <a href="#mission">Mission</a><a href="#programs">Programs</a><a href="#sessions">AI training</a><a href="#give">Give</a><a href="#about">About</a><a href="#board">Board</a>
     </div>
     <a class="btn btn-lime" href="#give">Donate</a>
   </div>
@@ -335,6 +335,39 @@ textarea{min-height:110px;resize:vertical}
 </section>
 
 <style>
+.board{background:var(--soft)}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.member{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,34px)}
+.mhead{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.mono{flex:none;width:64px;height:64px;border-radius:50%;background:var(--deep);color:var(--lime);display:grid;place-items:center;font:700 24px Fredoka,sans-serif}
+.mhead h3{margin:0 0 4px}.role{font-size:15px;font-weight:800;color:var(--mut)}
+.member p{font-size:16px}
+.creds{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.creds li{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+@media(max-width:820px){.bgrid{grid-template-columns:1fr}}
+</style>
+<section class="board band" id="board">
+  <div class="wrap">
+    <h2>Board of directors</h2>
+    <p>RipL is guided by two leaders who have lived sports from the inside and know what AI means for athletes, families and employers.</p>
+    <div class="bgrid">
+      <article class="member">
+        <div class="mhead"><div class="mono" aria-hidden="true">MM</div><div><h3>Marcus McBeth</h3><div class="role">Founder and Board Member</div></div></div>
+        <p>Marcus played college football in the SEC and baseball at the University of South Carolina, then played professional baseball, including time in the major leagues. He went on to scout for the St. Louis Cardinals.</p>
+        <p>He founded M&amp;M Baseball Academy in 2010 and Pordl in 2024, a recruiting company built on honest guidance for athletes and families. He is a pitching coach and is certified in AI governance.</p>
+        <ul class="creds"><li>Former MLB pitcher</li><li>St. Louis Cardinals scout</li><li>Founder, Pordl</li><li>AI governance certified</li></ul>
+      </article>
+      <article class="member">
+        <div class="mhead"><div class="mono" aria-hidden="true">DB</div><div><h3>Darrious L. Baker</h3><div class="role">Board Member</div></div></div>
+        <p>Darrious is a former athlete and coach and an employment attorney licensed in South Carolina. His firm, Darrious L. Baker, P.A., helps employers use AI in hiring and management without creating discrimination risk, and he advises college athletes and their families on NIL contracts as host of The NIL Lawyer on YouTube.</p>
+        <p>He started in IT, then served as a Senior HR Business Partner at International Paper and Director of Talent Management at SC DHEC. He practiced at Fisher Phillips and was Corporate Counsel leading labor, employment and compliance for a Toyota Group manufacturer.</p>
+        <ul class="creds"><li>J.D., USC Rice School of Law</li><li>M.H.R., USC Moore School of Business</li><li>B.S., Information Technology, USC</li><li>NIL contract counsel</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
 footer{background:#000;color:#cfdcc8;padding:clamp(36px,5vw,64px) max(5vw,16px) 28px}
 .fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
 footer h4{font:600 17px Fredoka,sans-serif;color:#fff;margin:0 0 10px}
@@ -351,7 +384,7 @@ footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:v
         <div class="fb"><img src="icon.png" alt="RipL logo"><div><b>RipL</b><small>Affecting Lives</small></div></div>
         <p style="margin-top:14px;max-width:34ch">Putting kids in the game and helping our communities use AI with confidence and care.</p>
       </div>
-      <div><h4>Explore</h4><a href="#mission">Mission</a><a href="#programs">Programs</a><a href="#impact">Your impact</a><a href="#about">About</a></div>
+      <div><h4>Explore</h4><a href="#mission">Mission</a><a href="#programs">Programs</a><a href="#impact">Your impact</a><a href="#about">About</a><a href="#board">Board</a></div>
       <div><h4>Get involved</h4><a href="#give">Donate</a><a href="#ai">Book an AI training</a><a href="#give">Sponsor a team</a><a href="#give">Donate gear</a></div>
       <div><h4>Contact</h4><a href="mailto:hello@riplfoundation.org">hello@riplfoundation.org</a><span class="note" style="color:#8fa38a">Placeholder address</span></div>
     </div>
