@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RipL Foundation</title>
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, hopeful, plain-spoken — a coach talking to families and neighbors
+   IDEA: a stone dropped in a pond — one act of help ripples out to a kid, a family, a town
+   PICTURE: concentric ripple rings radiating from the RipL logo, rings labeled outward
+   COLOUR and TYPE: deep pond green #0b2410, logo lime #a8d010, white; Fredoka + Nunito Sans
+   LAYOUT: full-bleed bands, two program cards, booking form in one calm column, donate band, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08160b);--ink:light-dark(#0b2410,#eef6e4);--soft:light-dark(#f2f8e6,#0f2614);--deep:#0a0a0a;--lime:#a8d010;--lime2:#c4e74a;--mut:light-dark(#4a5b48,#a9b9a4);--line:light-dark(#dde8cf,#223a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(30px,4vw,46px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px/1 "Nunito Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-lime{background:var(--lime);color:#0b2410}.btn-lime:hover{background:var(--lime2)}
+.btn-ghost{border-color:currentColor;background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:34px;height:auto}
+.brand b{font:600 22px/1 Fredoka,sans-serif;color:var(--lime)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.links a{text-decoration:none;padding:8px 0;opacity:.9}.links a:hover{opacity:1;color:var(--lime)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:760px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="icon.png" alt=""><b>RipL</b></a>
+    <div class="links">
+      <a href="#mission">Mission</a><a href="#programs">Programs</a><a href="#sessions">AI training</a><a href="#give">Give</a><a href="#about">About</a>
+    </div>
+    <a class="btn btn-lime" href="#give">Donate</a>
+  </div>
+</nav>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding-top:clamp(32px,5vw,72px);padding-bottom:clamp(40px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:.35em}
+.hero h1 span{color:var(--lime)}
+.hero p{font-size:19px;color:#d8e6cf}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.pond{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.pond svg{position:absolute;inset:0;width:100%;height:100%}
+.pond img{position:absolute;left:50%;top:50%;width:24%;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+.ring{fill:none;stroke:var(--lime);transform-origin:250px 250px;animation:pulse 6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.05);opacity:0}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.pond{max-width:400px}}
+</style>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>One act of help. <span>A ripple that keeps going.</span></h1>
+      <p>RipL Foundation clears the costs that keep kids off the field, and teaches young people and small businesses to use AI safely and wisely. Two programs, one belief: when you lift one person, the whole community rises with them.</p>
+      <div class="cta">
+        <a class="btn btn-lime" href="#give">Give to RipL</a>
+        <a class="btn btn-ghost" href="#ai">Book a free AI training</a>
+      </div>
+    </div>
+    <div class="pond" aria-hidden="true">
+      <svg viewBox="0 0 500 500">
+        <defs><radialGradient id="g" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#1d4a20"/><stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="250" cy="250" r="245" fill="url(#g)"/>
+        <circle cx="250" cy="250" r="92" fill="none" stroke="#a8d010" stroke-opacity=".55" stroke-width="3"/>
+        <circle cx="250" cy="250" r="158" fill="none" stroke="#a8d010" stroke-opacity=".35" stroke-width="2.5"/>
+        <circle cx="250" cy="250" r="222" fill="none" stroke="#a8d010" stroke-opacity=".2" stroke-width="2"/>
+        <circle class="ring" cx="250" cy="250" r="230" stroke-width="3"/>
+        <circle class="ring" cx="250" cy="250" r="230" stroke-width="3" style="animation-delay:2s"/>
+        <circle class="ring" cx="250" cy="250" r="230" stroke-width="3" style="animation-delay:4s"/>
+        <g font-family="Fredoka,sans-serif" font-weight="600" font-size="17" fill="#e8f5c8" text-anchor="middle">
+          <rect x="198" y="328" width="104" height="28" rx="14" fill="#0a0a0a"/><text x="250" y="348">One kid</text>
+          <rect x="190" y="78" width="120" height="28" rx="14" fill="#0a0a0a"/><text x="250" y="98">Their family</text>
+          <rect x="176" y="14" width="148" height="28" rx="14" fill="#0a0a0a"/><text x="250" y="34">Their community</text>
+        </g>
+      </svg>
+      <img src="icon.png" alt="">
+    </div>
+  </div>
+</header>
+
+<style>
+.mission{background:var(--lime);color:#0b2410}
+.mission .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:start}
+.mission p{font-size:19px}
+@media(max-width:760px){.mission .wrap{grid-template-columns:1fr}}
+</style>
+<section class="mission band" id="mission">
+  <div class="wrap">
+    <h2>Talent is everywhere. Opportunity isn't.</h2>
+    <div>
+      <p>Too many kids with real ability never get a fair shot because a pair of cleats, a league fee or a tournament trip costs more than their family can spare. At the same time, AI is changing how people learn, work and run a business, and the people with the least access are the most likely to be left behind or taken advantage of.</p>
+      <p>RipL exists to close both gaps. We put kids in the game, and we give our neighbors the knowledge to use new technology with confidence and good judgment.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column}
+.tag{display:inline-block;align-self:flex-start;background:var(--deep);color:var(--lime);font:600 14px/1 Fredoka,sans-serif;padding:8px 14px;border-radius:999px;margin-bottom:16px}
+.card ul{margin:0 0 20px;padding-left:1.2em}.card li{margin-bottom:6px}
+.card .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style>
+<section class="band" id="programs">
+  <div class="wrap">
+    <h2>Two programs. One ripple.</h2>
+    <p>Everything we do comes back to the same idea: help one person well, and the good spreads.</p>
+    <div class="grid2">
+      <article class="card">
+        <span class="tag">Youth sports access</span>
+        <h3>Put a kid in the game</h3>
+        <p>We cover the costs that stand between underrepresented kids and a season of sports.</p>
+        <ul>
+          <li><b>Gear:</b> cleats, gloves, bats, pads and uniforms</li>
+          <li><b>Fees:</b> league registration, camps and clinics</li>
+          <li><b>Travel:</b> tournament entry, gas and lodging for away events</li>
+        </ul>
+        <a class="btn btn-lime" href="#give">Sponsor a season</a>
+      </article>
+      <article class="card">
+        <span class="tag">Responsible AI education</span>
+        <h3>Use AI with confidence and care</h3>
+        <p>Free, practical trainings that show people how to get real value from AI tools while protecting their privacy, their customers and their reputation.</p>
+        <ul>
+          <li><b>Small businesses:</b> everyday uses, data safety and setting simple ground rules</li>
+          <li><b>Youth and teams:</b> smart, honest use for school, sports and future careers</li>
+          <li><b>Led by certified instructors</b> trained in AI governance</li>
+        </ul>
+        <a class="btn btn-lime" href="#ai">Book a training</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.impact{background:var(--soft)}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.tier{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.tier b{display:block;font:700 clamp(30px,3.4vw,40px)/1 Fredoka,sans-serif;color:var(--ink);margin-bottom:10px}
+.tier b::after{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--lime);margin-top:12px}
+.tier p{margin:0;font-size:16px;color:var(--mut)}
+@media(max-width:900px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.tiers{grid-template-columns:1fr}}
+</style>
+<section class="impact band" id="impact">
+  <div class="wrap">
+    <h2>What your gift can do</h2>
+    <p class="note">Example amounts. Final figures will match our real program costs.</p>
+    <div class="tiers">
+      <div class="tier"><b>$25</b><p>A new pair of cleats or a glove for a player who's been borrowing one.</p></div>
+      <div class="tier"><b>$75</b><p>One league registration fee, so a kid can play a full season.</p></div>
+      <div class="tier"><b>$150</b><p>Helmet, pads or a bat, plus a team uniform.</p></div>
+      <div class="tier"><b>$500</b><p>Tournament travel for a player whose family couldn't otherwise go.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.menu{background:var(--soft)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.mcol h3{display:flex;align-items:center;gap:10px}
+.mcol h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px color-mix(in srgb,var(--lime) 30%,transparent)}
+.ses{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px}
+.ses h4{font:600 19px/1.2 Fredoka,sans-serif;margin:0 0 6px}
+.ses p{margin:0;font-size:16px;color:var(--mut)}
+.mfoot{margin-top:18px}
+@media(max-width:760px){.mgrid{grid-template-columns:1fr}}
+</style>
+<section class="menu band" id="sessions">
+  <div class="wrap">
+    <h2>Training sessions</h2>
+    <p>Each session runs about 60 to 90 minutes, in plain language, with real examples and time for questions. Pick one, combine a few, or tell us what your group needs.</p>
+    <div class="mgrid">
+      <div class="mcol">
+        <h3>For small businesses</h3>
+        <div class="ses"><h4>AI basics for business owners</h4><p>What today's AI tools can and can't do, where they save real time, and where they make confident mistakes.</p></div>
+        <div class="ses"><h4>Protecting customer and business data</h4><p>What never to paste into an AI tool, how to check a tool's privacy settings, and how to keep client information safe.</p></div>
+        <div class="ses"><h4>Marketing and writing with AI, honestly</h4><p>Using AI for posts, emails and listings while staying accurate, keeping your own voice, and checking every claim.</p></div>
+        <div class="ses"><h4>Your simple AI use policy</h4><p>Walk out with a one-page set of ground rules for your team: approved tools, off-limits uses and who reviews what.</p></div>
+        <div class="ses"><h4>Spotting AI scams and deepfakes</h4><p>Fake invoices, cloned voices and impersonation emails: how they work and how to stop them before money moves.</p></div>
+      </div>
+      <div class="mcol">
+        <h3>For youth, teams and schools</h3>
+        <div class="ses"><h4>Using AI for school the right way</h4><p>How to use AI to learn instead of to cheat, what teachers expect, and how to stay on the right side of honor codes.</p></div>
+        <div class="ses"><h4>Staying safe online in the AI era</h4><p>Privacy, fake images and videos, and what to do if someone uses AI to target you or a teammate.</p></div>
+        <div class="ses"><h4>AI, recruiting and your reputation</h4><p>Why college coaches check what you post, how to keep your profile honest, and why made-up stats can end a recruitment.</p></div>
+        <div class="ses"><h4>Careers in a world with AI</h4><p>The skills that matter more now, how athletes and students can use AI to prepare, and paths into tech and business.</p></div>
+        <div class="ses"><h4>Coaches and parents session</h4><p>A short guide for the adults: what kids are using, the risks to watch for, and how to set healthy expectations.</p></div>
+      </div>
+    </div>
+    <p class="mfoot"><a class="btn btn-lime" href="#ai">Request a session</a></p>
+  </div>
+</section>
+
+<style>
+.ai .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.steps{list-style:none;padding:0;margin:20px 0 0}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;margin-bottom:18px}
+.steps span{width:44px;height:44px;border-radius:50%;background:var(--lime);color:#0b2410;display:grid;place-items:center;font:700 18px Fredoka,sans-serif}
+.steps p{margin:0}
+form{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px)}
+.f{margin-bottom:16px}
+label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px "Nunito Sans",sans-serif;padding:12px 14px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.err{color:#c0392b;font-size:14px;margin-top:4px;min-height:0}
+#done{display:none;background:var(--deep);color:#fff;border-radius:22px;padding:clamp(20px,3vw,34px)}
+#done pre{white-space:pre-wrap;background:#ffffff14;border-radius:12px;padding:14px;font:14px/1.5 ui-monospace,monospace;overflow-x:auto}
+@media(max-width:860px){.ai .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+</style>
+<section class="ai band" id="ai">
+  <div class="wrap">
+    <div>
+      <h2>Book a free AI training</h2>
+      <p>For small business owners, youth sports teams, schools and community groups. Sessions are free and built around the tools your group actually uses.</p>
+      <ol class="steps">
+        <li><span>1</span><p><b>Send a request.</b> Tell us who's coming and what you want to learn.</p></li>
+        <li><span>2</span><p><b>We tailor it.</b> We'll reach out to confirm a date and shape the session to your group.</p></li>
+        <li><span>3</span><p><b>Learn hands-on.</b> Practical examples, clear do's and don'ts, and time for questions.</p></li>
+      </ol>
+    </div>
+    <div>
+      <form id="book" novalidate>
+        <div class="row">
+          <div class="f"><label for="nm">Your name</label><input id="nm" autocomplete="name" required><div class="err" id="nm-e"></div></div>
+          <div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required><div class="err" id="em-e"></div></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="org">Organization</label><input id="org" autocomplete="organization"></div>
+          <div class="f"><label for="ty">Group type</label>
+            <select id="ty"><option>Small business</option><option>Youth sports team</option><option>School or student group</option><option>Community or faith group</option><option>Other</option></select></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="sz">About how many people?</label><input id="sz" type="number" min="1" inputmode="numeric"></div>
+          <div class="f"><label for="fm">Format</label>
+            <select id="fm"><option>In person</option><option>Virtual</option><option>Either works</option></select></div>
+        </div>
+        <div class="f"><label for="dt">Preferred dates or times</label><input id="dt" placeholder="e.g. weekday evenings in February"></div>
+        <div class="f"><label for="tp">Session you're most interested in</label>
+          <select id="tp"><option>Not sure yet, help me choose</option><option>AI basics for business owners</option><option>Protecting customer and business data</option><option>Marketing and writing with AI, honestly</option><option>Your simple AI use policy</option><option>Spotting AI scams and deepfakes</option><option>Using AI for school the right way</option><option>Staying safe online in the AI era</option><option>AI, recruiting and your reputation</option><option>Careers in a world with AI</option><option>Coaches and parents session</option></select></div>
+        <div class="f"><label for="ms">What would you like to cover?</label><textarea id="ms" placeholder="e.g. using AI for marketing safely, protecting customer info, what students should and shouldn't use it for"></textarea></div>
+        <button class="btn btn-lime" type="submit">Request a training</button>
+      </form>
+      <div id="done" role="status" aria-live="polite">
+        <h3>Thanks, your request is ready.</h3>
+        <p>Send it to us at <b>hello@riplfoundation.org</b> and we'll get back to you to set a date.</p>
+        <pre id="sum"></pre>
+        <div class="cta"><a class="btn btn-lime" id="mail" href="#">Email this request</a><button class="btn btn-ghost" id="cp" type="button">Copy request</button><button class="btn btn-ghost" id="again" type="button">Start over</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.give{background:var(--deep);color:#fff}
+.give .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.give p{color:#d8e6cf}
+.ways{display:grid;gap:12px}
+.way{display:flex;gap:14px;align-items:flex-start;background:#ffffff0f;border:1px solid #ffffff1f;border-radius:16px;padding:16px 18px}
+.way i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--lime);margin-top:8px}
+.way p{margin:0;color:#fff}.way small{display:block;color:#b9cbb1;font-size:15px}
+.give .status{margin-top:18px;font-size:14px;color:#b9cbb1}
+@media(max-width:820px){.give .wrap{grid-template-columns:1fr}}
+</style>
+<section class="give band" id="give">
+  <div class="wrap">
+    <div>
+      <h2>Make your ripple</h2>
+      <p>Every dollar goes to the gear, fees and travel that keep kids in the game, and to keeping our AI trainings free for the people who need them most.</p>
+      <div class="cta"><a class="btn btn-lime" href="#give" id="donate">Donate to RipL</a><a class="btn btn-ghost" href="#contact">Become a partner</a></div>
+      <p class="status">RipL Foundation is a South Carolina nonprofit (EIN 83-1835776). Our 501(c)(3) reinstatement with the IRS is pending; please check with your tax advisor about deductibility until it's confirmed.</p>
+    </div>
+    <div class="ways">
+      <div class="way"><i></i><p><b>Give once</b><small>Cover a pair of cleats or a full season.</small></p></div>
+      <div class="way"><i></i><p><b>Give monthly</b><small>Steady support lets us say yes to more kids, all year.</small></p></div>
+      <div class="way"><i></i><p><b>Sponsor a team or event</b><small>Businesses can underwrite a team's season or a training day.</small></p></div>
+      <div class="way"><i></i><p><b>Donate gear</b><small>Gently used equipment in good shape goes straight to players.</small></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px)}
+.quote{background:var(--soft);border-left:6px solid var(--lime);border-radius:0 22px 22px 0;padding:clamp(20px,3vw,34px)}
+.quote p{font-size:19px}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="about band" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Why we do this</h2>
+      <p>RipL is led by people who have lived both sides of opportunity, on the field and in the community.</p>
+    </div>
+    <div class="quote">
+      <p>"I played college football in the SEC, played professional baseball, and scouted for the St. Louis Cardinals. I've watched what one pair of cleats, one paid fee or one coach who believes in you can do for a kid. I've also seen too many talented kids priced out before they ever got a real look. RipL is how we change that, one kid and one ripple at a time."</p>
+      <p style="margin:0"><b>Marcus McBeth</b>, Founder</p>
+      <p class="note" style="margin:8px 0 0">Draft founder note, edit freely.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:#000;color:#cfdcc8;padding:clamp(36px,5vw,64px) max(5vw,16px) 28px}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h4{font:600 17px Fredoka,sans-serif;color:#fff;margin:0 0 10px}
+footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:var(--lime)}
+.fb{display:flex;gap:12px;align-items:center}.fb img{width:54px}
+.fb b{font:600 26px/1 Fredoka,sans-serif;color:var(--lime)}.fb small{display:block;color:#cfdcc8;font-size:14px}
+.legal{border-top:1px solid #ffffff1a;margin-top:32px;padding-top:18px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
+</style>
+<footer id="contact">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <div class="fb"><img src="icon.png" alt="RipL logo"><div><b>RipL</b><small>Affecting Lives</small></div></div>
+        <p style="margin-top:14px;max-width:34ch">Putting kids in the game and helping our communities use AI with confidence and care.</p>
+      </div>
+      <div><h4>Explore</h4><a href="#mission">Mission</a><a href="#programs">Programs</a><a href="#impact">Your impact</a><a href="#about">About</a></div>
+      <div><h4>Get involved</h4><a href="#give">Donate</a><a href="#ai">Book an AI training</a><a href="#give">Sponsor a team</a><a href="#give">Donate gear</a></div>
+      <div><h4>Contact</h4><a href="mailto:hello@riplfoundation.org">hello@riplfoundation.org</a><span class="note" style="color:#8fa38a">Placeholder address</span></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> RipL Foundation. All rights reserved.</span><span>South Carolina nonprofit · EIN 83-1835776 · 501(c)(3) reinstatement pending</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  $('yr').textContent=new Date().getFullYear();
+  const form=$('book'),done=$('done');
+  let text='';
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    let ok=true;
+    const nm=$('nm').value.trim(),em=$('em').value.trim();
+    $('nm-e').textContent=nm?'':'Please add your name.';
+    $('em-e').textContent=/^\S+@\S+\.\S+$/.test(em)?'':'Please add a valid email.';
+    if(!nm||!/^\S+@\S+\.\S+$/.test(em))ok=false;
+    if(!ok){(nm?$('em'):$('nm')).focus();return}
+    text=['RipL AI training request','Name: '+nm,'Email: '+em,'Organization: '+($('org').value.trim()||'—'),'Group type: '+$('ty').value,'Group size: '+($('sz').value||'—'),'Format: '+$('fm').value,'Session: '+$('tp').value,'Preferred dates: '+($('dt').value.trim()||'—'),'Topics: '+($('ms').value.trim()||'—')].join('\n');
+    $('sum').textContent=text;
+    $('mail').href='mailto:hello@riplfoundation.org?subject='+encodeURIComponent('AI training request')+'&body='+encodeURIComponent(text);
+    form.style.display='none';done.style.display='block';done.scrollIntoView({block:'nearest'});
+  });
+  $('cp').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(text);$('cp').textContent='Copied'}catch(_){$('cp').textContent='Select the text above to copy'}
+    setTimeout(()=>{$('cp').textContent='Copy request'},2500);
+  });
+  $('again').addEventListener('click',()=>{form.reset();done.style.display='none';form.style.display='block';$('nm').focus()});
+}
+</script>
+</body>
+</html>
