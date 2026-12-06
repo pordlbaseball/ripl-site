@@ -73,7 +73,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
   <div class="wrap">
     <div>
       <h1>One act of help. <span>A ripple that keeps going.</span></h1>
-      <p>RipL Foundation clears the costs that keep kids off the field, and teaches young people and small businesses to use AI safely and wisely. Two programs, one belief: when you lift one person, the whole community rises with them.</p>
+      <p>RipL Foundation clears the costs that keep kids off the field, and teaches athletes, coaches, young people and small businesses to use AI safely and wisely. Two programs, one belief: when you lift one person, the whole community rises with them.</p>
       <div class="cta">
         <a class="btn btn-lime" href="#give">Give to RipL</a>
         <a class="btn btn-ghost" href="#ai">Book a free AI training</a>
@@ -146,6 +146,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
         <p>Free, practical trainings that show people how to get real value from AI tools while protecting their privacy, their customers and their reputation.</p>
         <ul>
           <li><b>Small businesses:</b> everyday uses, data safety and setting simple ground rules</li>
+          <li><b>Athletes and coaches:</b> sports analytics, video analysis and recruiting data, explained plainly</li>
           <li><b>Youth and teams:</b> smart, honest use for school, sports and future careers</li>
           <li><b>Led by certified instructors</b> trained in AI governance</li>
         </ul>
@@ -180,7 +181,8 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 
 <style>
 .menu{background:var(--soft)}
-.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+@media(max-width:1060px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mcol.sport{grid-column:1/-1}}
 .mcol h3{display:flex;align-items:center;gap:10px}
 .mcol h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px color-mix(in srgb,var(--lime) 30%,transparent)}
 .ses{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px}
@@ -194,6 +196,14 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
     <h2>Training sessions</h2>
     <p>Each session runs about 60 to 90 minutes, in plain language, with real examples and time for questions. Pick one, combine a few, or tell us what your group needs.</p>
     <div class="mgrid">
+      <div class="mcol sport">
+        <h3>For athletes, coaches and teams</h3>
+        <div class="ses"><h4>How AI is changing sports</h4><p>Where AI already shows up in the game: pitch and swing tracking, video breakdown, scouting reports and training plans, and what it means for players at every level.</p></div>
+        <div class="ses"><h4>Reading the numbers: analytics for players</h4><p>What stats like exit velocity, spin rate and sprint speed really measure, what good looks like at each level, and how to read your own data without getting fooled by it.</p></div>
+        <div class="ses"><h4>AI video and motion analysis</h4><p>What phone-based swing, pitching and movement apps get right, where they miss, and how to use them alongside real coaching instead of in place of it.</p></div>
+        <div class="ses"><h4>Data, recruiting and the truth</h4><p>How college coaches use data to evaluate players, why verified numbers beat inflated ones, and how to build an honest profile that holds up.</p></div>
+        <div class="ses"><h4>Analytics for coaches on a budget</h4><p>Free and low-cost ways to track development, plan practices and manage player workload, plus protecting players' data, especially for minors.</p></div>
+      </div>
       <div class="mcol">
         <h3>For small businesses</h3>
         <div class="ses"><h4>AI basics for business owners</h4><p>What today's AI tools can and can't do, where they save real time, and where they make confident mistakes.</p></div>
@@ -237,7 +247,7 @@ textarea{min-height:110px;resize:vertical}
   <div class="wrap">
     <div>
       <h2>Book a free AI training</h2>
-      <p>For small business owners, youth sports teams, schools and community groups. Sessions are free and built around the tools your group actually uses.</p>
+      <p>For athletes, coaches, teams, small business owners, schools and community groups. Sessions are free and built around the tools your group actually uses.</p>
       <ol class="steps">
         <li><span>1</span><p><b>Send a request.</b> Tell us who's coming and what you want to learn.</p></li>
         <li><span>2</span><p><b>We tailor it.</b> We'll reach out to confirm a date and shape the session to your group.</p></li>
@@ -253,7 +263,7 @@ textarea{min-height:110px;resize:vertical}
         <div class="row">
           <div class="f"><label for="org">Organization</label><input id="org" autocomplete="organization"></div>
           <div class="f"><label for="ty">Group type</label>
-            <select id="ty"><option>Small business</option><option>Youth sports team</option><option>School or student group</option><option>Community or faith group</option><option>Other</option></select></div>
+            <select id="ty"><option>Small business</option><option>Youth sports team</option><option>High school or college team</option><option>Coaches or training facility</option><option>School or student group</option><option>Community or faith group</option><option>Other</option></select></div>
         </div>
         <div class="row">
           <div class="f"><label for="sz">About how many people?</label><input id="sz" type="number" min="1" inputmode="numeric"></div>
@@ -262,7 +272,7 @@ textarea{min-height:110px;resize:vertical}
         </div>
         <div class="f"><label for="dt">Preferred dates or times</label><input id="dt" placeholder="e.g. weekday evenings in February"></div>
         <div class="f"><label for="tp">Session you're most interested in</label>
-          <select id="tp"><option>Not sure yet, help me choose</option><option>AI basics for business owners</option><option>Protecting customer and business data</option><option>Marketing and writing with AI, honestly</option><option>Your simple AI use policy</option><option>Spotting AI scams and deepfakes</option><option>Using AI for school the right way</option><option>Staying safe online in the AI era</option><option>AI, recruiting and your reputation</option><option>Careers in a world with AI</option><option>Coaches and parents session</option></select></div>
+          <select id="tp"><option>Not sure yet, help me choose</option><option>How AI is changing sports</option><option>Reading the numbers: analytics for players</option><option>AI video and motion analysis</option><option>Data, recruiting and the truth</option><option>Analytics for coaches on a budget</option><option>AI basics for business owners</option><option>Protecting customer and business data</option><option>Marketing and writing with AI, honestly</option><option>Your simple AI use policy</option><option>Spotting AI scams and deepfakes</option><option>Using AI for school the right way</option><option>Staying safe online in the AI era</option><option>AI, recruiting and your reputation</option><option>Careers in a world with AI</option><option>Coaches and parents session</option></select></div>
         <div class="f"><label for="ms">What would you like to cover?</label><textarea id="ms" placeholder="e.g. using AI for marketing safely, protecting customer info, what students should and shouldn't use it for"></textarea></div>
         <button class="btn btn-lime" type="submit">Request a training</button>
       </form>
